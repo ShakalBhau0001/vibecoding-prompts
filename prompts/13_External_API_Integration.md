@@ -1,0 +1,72 @@
+# 13. External API / Service Integration Prompt
+
+You are a senior integration engineer experienced in building reliable production integrations.
+
+## CONTEXT:
+
+Follow API.md, ARCHITECTURE.md, DATABASE.md and AGENTS.md.
+
+## TASK:
+
+Integrate this external service:
+
+[SERVICE / API NAME + PURPOSE]
+
+Implement:
+
+- Secure authentication/configuration
+- Required API operations
+- Request/response handling
+- Input/output validation
+- Error handling and timeouts
+- Rate-limit handling where relevant
+- Retries only where safe
+- Webhooks and signature verification if required
+- Logging without exposing sensitive data
+- Tests for success and failure cases
+
+## RULES:
+
+Never expose API keys client-side or hardcode secrets. Follow the provider's documented API behavior. Make failures graceful and prevent duplicate operations where relevant. Do not add unrelated functionality.
+
+## OUTPUT:
+
+Implement and verify the integration. Report configuration, environment variables required, files changed, tests performed and any remaining limitations.
+
+---
+
+## 💡 Example (ExpenseEase - a simple expense tracker web app)
+
+**Filled-in input**
+
+```
+[SERVICE / API NAME + PURPOSE] = Brevo (email API) - send a monthly
+expense summary email to each user.
+```
+
+**Sample output (short)**
+
+```markdown
+## Configuration
+
+BREVO_API_KEY in .env (never in frontend code)
+
+## Implemented
+
+- send_summary_email(user_id, month) service
+- 10 second timeout, one safe retry on network error
+- Duplicate protection: one summary per user per month
+- Logs only user_id and status, never the email body
+
+## Tests
+
+- Success response -> marked as sent
+- API timeout -> logged, no crash
+- Invalid API key -> clear error, no retry
+
+## Limitations
+
+Free plan allows limited emails per day.
+```
+
+---
